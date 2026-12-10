@@ -1,16 +1,21 @@
+import { useState } from "react"
+import { useDebounce } from "./hooks/useDebounce"
+import { useLocalStorage } from "./hooks/useLocalStorage"
+import { useDocumentTitle } from "./hooks/useDocumentTitle"
+
 function App() {
+  const [text, setText] = useState('');
+  const debounced = useDebounce(text, 400); 
+  const [visits, setVisits] = useLocalStorage('demo-visits', 0);
+  useDocumentTitle('Test des hooks')
 
   return (
     <div className="container section">
-      <span className="eyebrow">Design System</span>
-      <h1 className="text-gradient">Ilaria Shop</h1>
-      <p className="muted">Variables, butons et animations sont prets.</p>
-      <p style={{ display: 'flex', gap: '.75rem', marginTop: '1rem', flexWrap: 'wrap' }}>
-        <button className="btn btn-primary">Principal</button>
-        <button className="btn btn-outline">Secondaire</button>
-        <button className="btn btn-ghost">Discret</button>
-        <span className="badge">Nouveau</span>
-      </p>
+      <h1>Test des hooks</h1>
+      <input aria-label="Texte" value={text} onChange={(e) => setText(e.target.value)} placeholder="Tapez ..." />
+      <p data-testid="live">Saisie: {text}</p>
+      <p data-testid="debounced">Apres 400 ms : {debounced}</p>
+      <button className="btn btn-outline" onClick={() => setVisits(visits + 1)}>Compteur memorise: {visits}</button>
 
     </div>
   )
