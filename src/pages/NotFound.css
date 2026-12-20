@@ -1,0 +1,27 @@
+.notfound {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  padding-block: 4rem;
+  text-align: center;
+}
+.notfound-code {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-size: clamp(5rem, 22vw, 9rem);
+  font-weight: 800;
+  line-height: 1;
+  background: var(--gradient);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 4s ease infinite;
+}
+.notfound-o {
+  display: inline-block;
+  font-size: 0.8em;
+  animation: float 3s ease-in-out infinite;
+}
+.notfound-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 0.8rem; }

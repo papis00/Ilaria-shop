@@ -1,0 +1,20 @@
+.osum {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+}
+.osum > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.osum dt { color: var(--muted); }
+.osum dd { margin: 0; font-weight: 700; }
+.osum-green { color: var(--success); font-weight: 700; }
+.osum-total {
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--border);
+  font-size: 1.25rem;
+}
+.osum-total dt { color: var(--text); font-weight: 800; }
+.osum-total dd { font-weight: 800; }

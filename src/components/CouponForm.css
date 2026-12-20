@@ -1,0 +1,54 @@
+.coupon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem;
+}
+.coupon-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.coupon-row {
+  display: flex;
+  gap: 0.5rem;
+}
+.coupon-row input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 1rem;
+  text-transform: uppercase;
+  color: var(--text);
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  outline: none;
+}
+.coupon-row input:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+.coupon-msg {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  animation: fade-up 0.3s var(--ease) both;
+}
+.coupon-msg.ok { color: var(--success); }
+.coupon-msg.ko { color: var(--danger); }
+.coupon-applied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  color: var(--success);
+  background: var(--success-soft);
+  border-radius: var(--radius-sm);
+  animation: pop-in 0.4s var(--ease) both;
+}
+.coupon-applied span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}

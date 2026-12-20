@@ -1,0 +1,79 @@
+.confirm {
+  position: relative;
+  display: grid;
+  place-items: start center;
+  padding-block: 3rem;
+}
+.confirm-card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  width: min(640px, 100%);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.confirm-card h1 { font-size: clamp(1.5rem, 4vw, 2rem); }
+.confirm-card p { margin: 0; }
+.confirm-check {
+  width: 88px;
+  height: 88px;
+  margin-inline: auto;
+}
+.confirm-check circle {
+  fill: var(--success-soft);
+  stroke: var(--success);
+  stroke-width: 2;
+  stroke-dasharray: 151;
+  stroke-dashoffset: 151;
+  animation: draw 0.7s var(--ease) 0.1s forwards;
+}
+.confirm-check path {
+  fill: none;
+  stroke: var(--success);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: draw 0.5s var(--ease) 0.7s forwards;
+}
+.confirm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  text-align: left;
+}
+.confirm-grid > div {
+  padding: 1rem;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+}
+.confirm-grid h2 { margin-bottom: 0.4rem; font-size: 1rem; }
+.osum-static { display: grid; gap: 1rem; text-align: left; }
+.osum-static ul { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.osum-static li { display: flex; justify-content: space-between; gap: 1rem; }
+.confirm-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+
+/* Confettis : de petits rectangles qui tombent (animation confetti-fall) */
+.confetti {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 460px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.confetti i {
+  position: absolute;
+  top: 0;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti-fall linear both;
+}
+@media (max-width: 480px) {
+  .confirm-grid { grid-template-columns: minmax(0, 1fr); }
+}

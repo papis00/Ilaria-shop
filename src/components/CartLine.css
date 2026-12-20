@@ -1,0 +1,63 @@
+.cline {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+  animation: fade-up 0.35s var(--ease) both;
+}
+.cline:last-child {
+  border-bottom: 0;
+}
+.cline-visual {
+  display: block;
+}
+.cline-info {
+  display: grid;
+  gap: 0.45rem;
+  justify-items: start;
+}
+.cline-name {
+  font-weight: 700;
+}
+.cline-name:hover {
+  color: var(--brand);
+}
+.cline-unit {
+  font-size: 0.85rem;
+}
+.cline-side {
+  display: grid;
+  justify-items: end;
+  gap: 0.6rem;
+}
+.cline-remove {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+.cline-remove:hover {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.cline.compact {
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  padding: 0.8rem 0;
+}
+.cline.compact .cline-unit {
+  display: none;
+}
+@media (max-width: 520px) {
+  .cline {
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    gap: 0.75rem;
+  }
+}

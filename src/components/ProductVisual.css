@@ -1,0 +1,61 @@
+.pv {
+  /* Luminosités du dégradé : plus sombres en thème sombre */
+  --l1: 88%;
+  --l2: 70%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    hsl(var(--hue) 90% var(--l1)),
+    hsl(calc(var(--hue) + 35) 85% var(--l2))
+  );
+  border-radius: var(--radius);
+}
+[data-theme="dark"] .pv {
+  --l1: 42%;
+  --l2: 28%;
+}
+/* Deux disques translucides pour donner de la profondeur */
+.pv::before,
+.pv::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+}
+.pv::before {
+  width: 62%;
+  aspect-ratio: 1;
+  top: -18%;
+  right: -14%;
+}
+.pv::after {
+  width: 38%;
+  aspect-ratio: 1;
+  bottom: -10%;
+  left: -8%;
+}
+.pv-emoji {
+  position: relative;
+  z-index: 1;
+  font-size: 4.6rem;
+  line-height: 1;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.25));
+  transition: transform 0.5s var(--ease);
+}
+.pv-sm {
+  width: 72px;
+  border-radius: 14px;
+}
+.pv-sm .pv-emoji {
+  font-size: 2.2rem;
+}
+.pv-lg .pv-emoji {
+  font-size: clamp(7rem, 22vw, 11rem);
+}
+.pv-emoji.floating {
+  animation: float 5s ease-in-out infinite;
+}

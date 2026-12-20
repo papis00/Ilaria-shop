@@ -1,0 +1,176 @@
+/* Barre de navigation collante, avec effet de verre dépoli */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s, box-shadow 0.3s, height 0.3s var(--ease);
+}
+.navbar.scrolled {
+  height: 62px;
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ---------- Logo ---------- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-right: auto;
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: #fff;
+  background: var(--gradient);
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(109, 94, 252, 0.4);
+  transition: transform 0.4s var(--ease);
+}
+.logo:hover .logo-mark {
+  transform: rotate(-8deg) scale(1.08);
+}
+.logo-text b {
+  color: var(--brand);
+}
+
+/* ---------- Liens ---------- */
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+}
+.nav-link {
+  position: relative;
+  padding: 0.5rem 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+  border-radius: 999px;
+  transition: color 0.2s, background 0.2s;
+}
+.nav-link:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+.nav-link.active {
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+
+/* ---------- Recherche ---------- */
+.nav-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 220px;
+  padding: 0 0.9rem;
+  height: 42px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  transition: width 0.3s var(--ease), border-color 0.2s, box-shadow 0.2s;
+}
+.nav-search:focus-within {
+  width: 280px;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+.nav-search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: none;
+}
+.nav-search kbd {
+  padding: 0 0.4rem;
+  font-size: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+/* ---------- Actions (thème, favoris, panier) ---------- */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.icon-badge-wrap {
+  position: relative;
+}
+.icon-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  border-radius: 999px;
+}
+.icon-badge.bump {
+  animation: pop 0.45s var(--ease);
+}
+.menu-toggle {
+  display: none;
+}
+
+/* ---------- Responsive : menu déroulant sur mobile ---------- */
+@media (max-width: 960px) {
+  /* Pas assez de place pour la recherche : elle se fait depuis la page Boutique (champ dédié). */
+  .nav-search {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .menu-toggle {
+    display: inline-flex;
+  }
+  .nav-links {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 1rem;
+    right: 1rem;
+    flex-direction: column;
+    padding: 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s var(--ease);
+  }
+  .nav-links.open {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  .nav-link {
+    padding: 0.8rem 1rem;
+  }
+}

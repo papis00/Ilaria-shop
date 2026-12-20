@@ -1,0 +1,37 @@
+.qty {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface-2);
+  border-radius: 999px;
+}
+.qty button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: var(--text);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  transition: background 0.2s, transform 0.15s;
+}
+.qty button:hover:not(:disabled) {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+.qty button:active:not(:disabled) {
+  transform: scale(0.88);
+}
+.qty button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.qty output {
+  min-width: 2.2ch;
+  font-weight: 800;
+  text-align: center;
+}
+.qty-sm button {
+  width: 32px;
+  height: 32px;
+}

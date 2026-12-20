@@ -1,0 +1,306 @@
+/* ================================ HERO ================================ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5.5rem);
+}
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.45;
+  animation: blob 16s ease-in-out infinite;
+  pointer-events: none;
+}
+.hero-blob-1 {
+  top: -120px;
+  right: -80px;
+  width: 460px;
+  height: 460px;
+  background: #a855f7;
+}
+.hero-blob-2 {
+  bottom: -160px;
+  left: -100px;
+  width: 400px;
+  height: 400px;
+  background: var(--accent);
+  animation-delay: -6s;
+}
+.hero-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 3rem;
+}
+.hero-text h1 {
+  margin: 0.4rem 0 1rem;
+  font-size: clamp(2.3rem, 5.5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.08;
+}
+/* Le dégradé du titre « glisse » lentement */
+.hero-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+}
+.hero-lead {
+  max-width: 52ch;
+  margin-bottom: 1.75rem;
+  font-size: 1.12rem;
+  color: var(--muted);
+}
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2.25rem;
+}
+.hero-stats li {
+  display: grid;
+}
+.hero-stats b {
+  font-size: 1.5rem;
+}
+.hero-stats span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Composition de cartes flottantes */
+.hero-art {
+  position: relative;
+  min-height: 440px;
+}
+.hero-card {
+  position: absolute;
+  padding: 0.7rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.hero-card .pv {
+  border-radius: calc(var(--radius-lg) - 8px);
+}
+.hc-1 {
+  top: 0;
+  left: 12%;
+  width: 64%;
+  transform: rotate(3deg);
+}
+.hc-2 {
+  right: 0;
+  bottom: 8%;
+  width: 38%;
+  transform: rotate(-5deg);
+}
+.hc-3 {
+  bottom: 0;
+  left: 0;
+  width: 34%;
+  transform: rotate(-3deg);
+}
+.hero-chip {
+  position: absolute;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  animation: float 6s ease-in-out infinite;
+}
+.chip-1 {
+  top: 6%;
+  right: 2%;
+}
+.chip-2 {
+  bottom: 38%;
+  left: -4%;
+  animation-delay: -2s;
+}
+
+/* ============================= CATÉGORIES ============================= */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 1rem;
+}
+.cat-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 1.4rem 1rem;
+  text-align: center;
+  background: linear-gradient(160deg, hsl(var(--hue) 90% 95%), var(--surface));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s, border-color 0.3s;
+}
+[data-theme="dark"] .cat-card {
+  background: linear-gradient(160deg, hsl(var(--hue) 40% 20%), var(--surface));
+}
+.cat-card:hover {
+  transform: translateY(-6px);
+  border-color: hsl(var(--hue) 80% 65%);
+  box-shadow: var(--shadow);
+}
+.cat-emoji {
+  font-size: 2.6rem;
+  transition: transform 0.4s var(--ease);
+}
+.cat-card:hover .cat-emoji {
+  transform: scale(1.2) rotate(-8deg);
+}
+.cat-name {
+  font-weight: 800;
+}
+.cat-count {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ============================ OFFRE FLASH ============================= */
+.flash {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  color: #fff;
+  background: var(--gradient);
+  background-size: 160% 160%;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 50px rgba(109, 94, 252, 0.35);
+  animation: gradient-shift 10s ease infinite;
+}
+.flash-tag {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+.flash h2 {
+  margin-bottom: 0.4rem;
+  font-size: clamp(1.5rem, 4vw, 2.3rem);
+}
+.flash p {
+  margin-bottom: 1.2rem;
+  opacity: 0.92;
+}
+.flash-btn {
+  color: var(--brand-strong);
+  background: #fff;
+}
+
+/* ============================== AVANTAGES ============================== */
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1.25rem;
+}
+.benefit {
+  height: 100%;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.benefit-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 0.9rem;
+  color: var(--brand);
+  background: var(--brand-soft);
+  border-radius: 16px;
+}
+.benefit h3 {
+  margin-bottom: 0.3rem;
+}
+
+/* ============================= NEWSLETTER ============================== */
+.newsletter {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.newsletter h2 {
+  margin-bottom: 0.3rem;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+}
+.newsletter-form {
+  position: relative;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.newsletter-form input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 0.8rem 1.1rem;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.newsletter-form input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+.newsletter-form input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.newsletter-error {
+  flex-basis: 100%;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+/* ============================== RESPONSIVE ============================= */
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+  .hero-art {
+    min-height: 360px;
+    max-width: 440px;
+    margin-inline: auto;
+    width: 100%;
+  }
+  .newsletter {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .hero-stats {
+    gap: 1.25rem;
+  }
+  .hero-art {
+    min-height: 300px;
+  }
+  .countdown-unit {
+    min-width: 62px;
+  }
+}
