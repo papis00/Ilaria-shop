@@ -50,9 +50,9 @@ export default function Home() {
         <div className="hero-blob hero-blob-2" aria-hidden="true" />
         <div className="container hero-inner">
           <div className="hero-text">
-            <span className="eyebrow">Nouvelle collection 2027</span>
+            <span className="eyebrow">Nouvelle collection 2026</span>
             <h1>
-              Tout ce que vous aimez, <span className="text-gradient hero-gradient">livré chez vous balaldjfhahdfahshdahhas</span>
+              Tout ce que vous aimez, <span className="text-gradient hero-gradient">livré chez vous</span>
             </h1>
             <p className="hero-lead">
               Mode, high-tech, maison, beauté, sport et livres : des centaines d’idées à prix doux, avec paiement à la livraison.
